@@ -72,6 +72,7 @@ enum FileModeBits {
 	FileInitUpdatePrintPathToForwardSlashes = 0x20000,
 	FileInitUpdatePrintPathSlashes = 0x40000,
 	FileInitUseRealPathAsIs = 0x80000,
+	FileInitSymlinkData = 0x100000,
 	FileMaskUpdatePrintPath = (FileInitUpdatePrintPathLastSlash |
 		FileInitUpdatePrintPathToForwardSlashes | FileInitUpdatePrintPathSlashes),
 	FileMaskStatBits = (FileIsDir | FileIsLnk | FileIsReg | FileIsInaccessible),
@@ -121,6 +122,7 @@ int file_modify_path(file_t* dst, file_t* src, const char* str, int operation);
 enum FileStatModes {
 	FNoMode    = 0,
 	FUseLstat  = FileInitRunLstat,
+	FSymlinkData = FileInitSymlinkData,
 };
 int file_stat(file_t* file, int fstat_flags);
 
